@@ -1,0 +1,29 @@
+{
+  "name": "audio-reactive-ai-experience",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Enterprise AI Interactive Audio-Reactive Brand Activation Platform",
+  "workspaces": [
+    "packages/*",
+    "backend",
+    "apps/*"
+  ],
+  "scripts": {
+    "free-port": "node scripts/free-port.js",
+    "dev": "npm run free-port 4000 && concurrently \"npm run dev -w backend\" \"npm run dev -w @arae/mobile\"",
+    "dev:backend": "node scripts/free-port.js 4000 && npm run dev -w backend",
+    "dev:mobile": "npm run dev -w @arae/mobile",
+    "build": "npm run build -w packages/shared && npm run build -w backend && npm run build -w @arae/mobile",
+    "build:backend": "npm run build -w backend",
+    "build:mobile": "npm run build -w @arae/mobile",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "lint": "npm run lint --workspaces --if-present"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "typescript": "^5.7.3"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
